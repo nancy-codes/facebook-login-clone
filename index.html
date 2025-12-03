@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container mt-30 flex mx-auto items-center justify-center min-h-screen">
+        
+        <div class="left w-1/2 mx-16 -mt-4">
+            <img class="w-80" src="fb2.jpg"/>
+            <p class="text-3xl mx-8">
+                Facebook helps you connect and share with the people in your life.
+            </p>
+        </div>
+
+        <div class="right bg-white p-6 rounded-xl w-1/3 relative shadow-md">
+
+            <form id="loginForm">
+                <input id="email" class="px-4 h-12 my-2 border-2 border-gray-200 rounded-sm w-full" 
+                       type="text" placeholder="Email address or phone number" required>
+
+                <input id="password" class="px-4 h-12 my-2 border-2 border-gray-200 rounded-sm w-full"
+                       type="password" placeholder="Password" required>
+
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-xl my-2 py-3 rounded-md font-bold w-full">
+                    Login
+                </button>
+            </form>
+
+            <p id="forgotBtn" class="text-blue-600 text-center text-sm my-2 cursor-pointer hover:underline">
+                Forgotten password?
+            </p>
+
+            <hr class="my-2">
+
+            <button id="createBtn" class="bg-green-600 hover:bg-green-700 py-3 text-white text-sm px-4 mx-auto cursor-pointer my-2 rounded-md font-bold block">
+                Create New Account
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // LOGIN FUNCTION USING LOCAL STORAGE
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            // Get stored users
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            // Check if user exists
+            let found = users.find(u => u.email === email && u.password === password);
+
+            if (found) {
+                alert("Login Successful!");
+                localStorage.setItem("loggedUser", email);
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Invalid email or password!");
+            }
+        });
+
+        // Redirect buttons
+        document.getElementById("createBtn").onclick = () => window.location.href = "signup.html";
+        document.getElementById("forgotBtn").onclick = () => window.location.href = "forgot.html";
+    </script>
+
+</body>
+</html>

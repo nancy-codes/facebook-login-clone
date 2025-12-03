@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-lg shadow-md w-96">
+        <h2 class="text-2xl font-bold mb-4 text-center">Create New Account</h2>
+
+        <form id="signupForm">
+            <input id="email" type="text" placeholder="Email" 
+                   class="w-full border p-2 rounded my-2" required>
+
+            <input id="password" type="password" placeholder="Password" 
+                   class="w-full border p-2 rounded my-2" required>
+
+            <button class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded mt-2 font-bold">
+                Sign Up
+            </button>
+        </form>
+
+        <p class="text-center mt-4 text-blue-600 cursor-pointer hover:underline" onclick="window.location.href='index.html'">
+            Already have an account? Login
+        </p>
+    </div>
+
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            // If email already exists
+            if (users.find(u => u.email === email)) {
+                alert("User already exists!");
+                return;
+            }
+
+            users.push({ email, password });
+            localStorage.setItem("users", JSON.stringify(users));
+
+            alert("Account created successfully!");
+            window.location.href = "index.html";
+        });
+    </script>
+
+</body>
+</html>
